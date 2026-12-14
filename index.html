@@ -791,20 +791,87 @@
     }
 
     @media (max-width: 620px) {
-      nav .container {
-        flex-wrap: wrap;
-        row-gap: 0.4rem;
+      nav .container > .nav-links {
+        display: none;
       }
 
-      .nav-links {
-        flex-wrap: wrap;
-        row-gap: 0.25rem;
-      }
-
-      .nav-links a {
-        min-height: 44px;
+      .nav-burger {
         display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0 10px;
+        margin-right: -10px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .nav-burger span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: var(--foreground);
+        transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.16s linear;
+      }
+
+      .nav-burger[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .nav-burger[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-burger[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--background);
+        border-bottom: 2px solid var(--foreground);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity 0.18s linear, transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.22s;
+      }
+
+      .nav-menu[data-open="true"] {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-menu ul {
+        list-style: none;
+        padding-inline: clamp(1.5rem, 4vw, 3rem);
+      }
+
+      .nav-menu li + li {
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-menu a {
+        display: flex;
         align-items: center;
+        min-height: 48px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--foreground);
+        text-decoration: none;
+      }
+
+      section {
+        scroll-margin-top: 80px;
       }
 
       .hero-name {
@@ -840,6 +907,20 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
+      }
+    }
+
+    @media (min-width: 621px) {
+      .nav-burger,
+      .nav-menu {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-burger span,
+      .nav-menu {
+        transition: none;
       }
     }
   
@@ -886,6 +967,21 @@
     <div class="container">
       <a class="nav-logo" href="#home">Jefferson Batista</a>
       <ul class="nav-links">
+        <li><a href="#about">sobre mí</a></li>
+        <li><a href="#skills">habilidades</a></li>
+        <li><a href="#experience">experiencia</a></li>
+        <li><a href="#projects">proyectos</a></li>
+        <li><a href="#services">servicios</a></li>
+        <li><a href="#contact">contacto</a></li>
+      </ul>
+      <button class="nav-burger" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-menu" id="nav-menu">
+      <ul>
         <li><a href="#about">sobre mí</a></li>
         <li><a href="#skills">habilidades</a></li>
         <li><a href="#experience">experiencia</a></li>
@@ -1316,6 +1412,45 @@
       });
       window.addEventListener('scroll', queueNet, { passive: true });
       window.addEventListener('resize', queueNet);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+      var btn = document.querySelector('.nav-burger');
+      var menu = document.getElementById('nav-menu');
+      if (!btn || !menu) { return; }
+
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        if (open) {
+          menu.setAttribute('data-open', 'true');
+        } else {
+          menu.removeAttribute('data-open');
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        setOpen(menu.getAttribute('data-open') !== 'true');
+      });
+
+      menu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { setOpen(false); }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { setOpen(false); }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) { setOpen(false); }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 620) { setOpen(false); }
+      });
     })();
   </script>
 </body>
