@@ -627,6 +627,72 @@
       border-color: var(--background);
     }
 
+    /* Servicios */
+    .services-intro {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      line-height: 1.5;
+      max-width: 40rem;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--foreground);
+      border-left: 1px solid var(--border-light);
+    }
+
+    .service {
+      padding: 2rem 1.75rem 2.25rem;
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      transition: background 100ms ease, color 100ms ease;
+    }
+
+    .service:hover {
+      background: var(--foreground);
+      color: var(--background);
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--muted-fg);
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 1.25rem 0 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted-fg);
+    }
+
+    .service:hover .service-num,
+    .service:hover .service-desc {
+      color: var(--background);
+    }
+
+    .services-cta {
+      margin-top: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .services-cta a {
+      color: var(--foreground);
+    }
+
     /* Contacto */
     .contact-intro {
       font-size: 20px;
@@ -718,6 +784,10 @@
       .skills-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 620px) {
@@ -751,6 +821,14 @@
 
       .skills-grid {
         grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        padding: 1.75rem 1.25rem;
       }
 
       .exp-item {
@@ -812,6 +890,7 @@
         <li><a href="#skills">habilidades</a></li>
         <li><a href="#experience">experiencia</a></li>
         <li><a href="#projects">proyectos</a></li>
+        <li><a href="#services">servicios</a></li>
         <li><a href="#contact">contacto</a></li>
       </ul>
     </div>
@@ -1025,57 +1104,27 @@
               <span class="tag">IA / LLM</span>
               <span class="tag">OCR</span>
             </div>
-            <p class="project-links"><a href="https://jeffersonrbatistav.github.io/Aplica/" target="_blank">demo en vivo &#8599;</a></p>
+            <p class="project-links"><a href="https://jeffersonrbatistav.github.io/Aplica/" target="_blank">demo en vivo &#8599;</a> &nbsp; <a href="https://github.com/jeffersonRBatistaV/AplicaMobile" target="_blank">app móvil &#8599;</a></p>
           </div>
           <em class="arrow">↗</em>
         </div>
 
-        <a href="https://github.com/jeffersonRBatistaV/API-RNC-DGII" target="_blank" class="project">
+        <div class="project">
           <div>
-            <p class="project-name">API RNC DGII</p>
-            <p class="project-desc">API REST en Python (FastAPI) para consultar contribuyentes de la DGII por RNC o razón social. Indexa el listado oficial completo (~787K contribuyentes) en SQLite para respuestas instantáneas.</p>
+            <p class="project-name">Finanzas</p>
+            <p class="project-desc">App personal de finanzas para Android con servidor propio. El servidor lee por Gmail API (solo lectura) los avisos de consumo del banco y PayPal y los clasifica por categoría. Topes por quincena con alertas al 80%, plan de pago de la tarjeta, meta de ahorro y recordatorios. Funciona sin conexión y sincroniza cuando el servidor responde.</p>
             <div class="tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">Room</span>
               <span class="tag">Python</span>
               <span class="tag">FastAPI</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">API</span>
-              <span class="tag">RD</span>
+              <span class="tag">Gmail API</span>
             </div>
+            <p class="project-links">código privado</p>
           </div>
-          <em class="arrow">↗</em>
-        </a>
-
-        <a href="https://github.com/jeffersonRBatistaV/syncread" target="_blank" class="project">
-          <div>
-            <p class="project-name">SyncRead</p>
-            <p class="project-desc">Lector de EPUB sincronizado entre dispositivos: el progreso de lectura vive en el servidor y se restaura en cualquier equipo. Monorepo con servidor Express + SQLite y JWT, lector web con React y epub.js, y app Android nativa (Expo + epub.js) con lectura offline y progreso sincronizado.</p>
-            <div class="tags">
-              <span class="tag">Node.js</span>
-              <span class="tag">Express</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">React</span>
-              <span class="tag">React Native</span>
-              <span class="tag">Expo</span>
-              <span class="tag">JWT</span>
-            </div>
-          </div>
-          <em class="arrow">↗</em>
-        </a>
-
-        <a href="https://github.com/jeffersonRBatistaV/CHAMBER" target="_blank" class="project">
-          <div>
-            <p class="project-name">CHAMBER</p>
-            <p class="project-desc">Proxy inteligente que rota entre 8+ proveedores de LLM (Groq, Gemini, Mistral, Cohere). Servidor local compatible con la API de OpenAI con enrutamiento dinámico por contexto y velocidad. Interfaz gráfica con modo Gadget flotante y monitor de logs en tiempo real.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">Flask</span>
-              <span class="tag">CustomTkinter</span>
-              <span class="tag">REST API</span>
-              <span class="tag">LLM</span>
-            </div>
-          </div>
-          <em class="arrow">↗</em>
-        </a>
+          <em class="arrow">&nbsp;</em>
+        </div>
 
         <a href="https://github.com/jeffersonRBatistaV/WBOT" target="_blank" class="project">
           <div>
@@ -1092,63 +1141,46 @@
           <em class="arrow">↗</em>
         </a>
 
-        <a href="https://github.com/jeffersonRBatistaV/One-Push" target="_blank" class="project">
-          <div>
-            <p class="project-name">OnePush</p>
-            <p class="project-desc">Gestor de gastos personales para móvil. Dashboard con balance total, estadísticas de ingresos y gastos, registro de transacciones y pantalla de análisis detallado.</p>
-            <div class="tags">
-              <span class="tag">React Native</span>
-              <span class="tag">Expo</span>
-              <span class="tag">TypeScript</span>
-            </div>
-          </div>
-          <em class="arrow">↗</em>
-        </a>
-
-        <a href="https://github.com/jeffersonRBatistaV/browlama" target="_blank" class="project">
-          <div>
-            <p class="project-name">BrowserLlama</p>
-            <p class="project-desc">Automatización de navegador con LLM local (Ollama) y Playwright: escribes la instrucción en lenguaje natural y el sistema la convierte en acciones reales del navegador.</p>
-            <div class="tags">
-              <span class="tag">JavaScript</span>
-              <span class="tag">Ollama</span>
-              <span class="tag">Playwright</span>
-              <span class="tag">LLM</span>
-              <span class="tag">Automatizacion</span>
-            </div>
-          </div>
-          <em class="arrow">↗</em>
-        </a>
-
-        <a href="https://github.com/jeffersonRBatistaV/Anima" target="_blank" class="project">
-          <div>
-            <p class="project-name">Anima</p>
-            <p class="project-desc">Editor de pixel art y animación de sprites para escritorio. Herramienta creativa multiplataforma con licencia MIT.</p>
-            <div class="tags">
-              <span class="tag">Electron</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Pixel Art</span>
-              <span class="tag">MIT</span>
-            </div>
-          </div>
-          <em class="arrow">↗</em>
-        </a>
-
-        <a href="https://github.com/jeffersonRBatistaV/openElections" target="_blank" class="project">
-          <div>
-            <p class="project-name">openElections</p>
-            <p class="project-desc">Plataforma de datos electorales de República Dominicana. Backend en Python con Docker y frontend con rutas propias. En desarrollo activo.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Datos</span>
-              <span class="tag">RD</span>
-            </div>
-          </div>
-          <em class="arrow">↗</em>
-        </a>
-
       </div>
+    </section>
+
+    <!-- ── SERVICES ───────────────────────────── -->
+    <section id="services">
+      <p class="label">En qué puedo ayudarte</p>
+      <p class="services-intro">Trabajo por proyecto con negocios y personas que necesitan software hecho a su medida, desde la primera reunión hasta que el sistema está en uso.</p>
+      <div class="services-grid">
+        <div class="service">
+          <p class="service-num">01</p>
+          <p class="service-title">Sistemas de gestión a medida</p>
+          <p class="service-desc">Inventario, alquileres, facturación, clientes y reportes en PDF. Una aplicación hecha para cómo trabaja tu negocio, no al revés.</p>
+        </div>
+        <div class="service">
+          <p class="service-num">02</p>
+          <p class="service-title">Aplicaciones de escritorio</p>
+          <p class="service-desc">Programas para Windows, macOS y Linux con instalador y actualizaciones automáticas. Funcionan sin depender del navegador.</p>
+        </div>
+        <div class="service">
+          <p class="service-num">03</p>
+          <p class="service-title">Apps móviles</p>
+          <p class="service-desc">Aplicaciones Android y multiplataforma que guardan los datos en el teléfono y sincronizan con tu servidor cuando hay conexión.</p>
+        </div>
+        <div class="service">
+          <p class="service-num">04</p>
+          <p class="service-title">Automatización de procesos</p>
+          <p class="service-desc">Tareas repetitivas convertidas en un clic: hojas de Excel, envíos masivos por WhatsApp, lectura de correos y generación de reportes.</p>
+        </div>
+        <div class="service">
+          <p class="service-num">05</p>
+          <p class="service-title">Integración de inteligencia artificial</p>
+          <p class="service-desc">Modelos de lenguaje dentro de tus herramientas para redactar, clasificar, resumir o extraer datos de documentos.</p>
+        </div>
+        <div class="service">
+          <p class="service-num">06</p>
+          <p class="service-title">APIs y despliegue</p>
+          <p class="service-desc">Backends REST, conexión con servicios externos y puesta en producción en tu propio servidor con dominio y HTTPS.</p>
+        </div>
+      </div>
+      <p class="services-cta"><a href="#contact">Cuéntame tu proyecto &#8594;</a></p>
     </section>
 
     <!-- ── CONTACT ────────────────────────────── -->
@@ -1213,7 +1245,7 @@
         .to('.status', { autoAlpha: 1, y: 0 }, '-=0.4');
 
       // 2) Secciones: filete de 4px por scaleX + label/intro en stagger
-      var listas = ['.projects-list', '.exp-list', '.skills-grid', '.edu-list', '.contact-list'];
+      var listas = ['.services-grid', '.projects-list', '.exp-list', '.skills-grid', '.edu-list', '.contact-list'];
       Array.prototype.forEach.call(document.querySelectorAll('section:not(.hero)'), function (section) {
         var kids = Array.prototype.filter.call(section.children, function (el) {
           return !listas.some(function (c) { return el.classList.contains(c.slice(1)); });
@@ -1236,7 +1268,8 @@
       [
         { sel: '.projects-list > .project', stagger: 0.06 },
         { sel: '.exp-list > .exp-item', stagger: 0.08 },
-        { sel: '.skills-grid > .skill-block', stagger: 0.08 }
+        { sel: '.skills-grid > .skill-block', stagger: 0.08 },
+        { sel: '.services-grid > .service', stagger: 0.06 }
       ].forEach(function (b) {
         var items = document.querySelectorAll(b.sel);
         if (!items.length) { return; }
@@ -1253,7 +1286,7 @@
       // 4) Red de seguridad: si un trigger no disparase, nada puede quedar oculto.
       //    Solo revela lo que sigue oculto y ya está bien dentro del viewport, así que
       //    no interfiere cuando ScrollTrigger funciona (dispara antes, a 'top 85%').
-      var NET_EL = '.project, .exp-item, .skill-block, .label, .about-body, .contact-intro, .hero-name, .hero-cta, .status, .edu-row, .contact-item';
+      var NET_EL = '.project, .service, .services-intro, .exp-item, .skill-block, .label, .about-body, .contact-intro, .hero-name, .hero-cta, .status, .edu-row, .contact-item';
       var netQueued = false;
       function net() {
         netQueued = false;
